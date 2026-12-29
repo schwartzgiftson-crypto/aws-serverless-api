@@ -20,3 +20,6 @@ Browser (GitHub Pages) -> API Gateway (HTTP API) -> AWS Lambda -> CloudWatch Log
 - `SETUP.md`: deployment steps
 - `deploy.sh`: CloudShell deployment script (not yet run on AWS)
 - `NOTES.md`: learning notes
+
+
+The website currently runs in demo mode (simulated in the browser); AWS deployment is pending.
