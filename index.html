@@ -16,7 +16,7 @@
 <body>
 <h1>My Serverless API</h1>
 <p>Static page &rarr; API Gateway &rarr; AWS Lambda (Python)</p>
-<p><strong>Status:</strong> AWS deployment pending, so the buttons do not work yet.</p>
+<p><strong>Demo mode:</strong> AWS deployment is pending, so responses are simulated in your browser. No Lambda or API Gateway is being called.</p>
 
 <section>
   <h2>GET /hello</h2>
@@ -36,7 +36,21 @@
 // Paste your API Gateway Invoke URL here, with no slash at the end
 const API_URL = "PASTE_YOUR_INVOKE_URL_HERE";
 
+// Demo mode: mirrors lambda_function.py until the real API URL is set
+function demo(path, options) {
+  if (path.startsWith("/hello")) {
+    const name = (new URLSearchParams(path.split("?")[1]).get("name") || "").trim().slice(0, 50) || "World";
+    return { message: `Hello, ${name}!`, time_utc: new Date().toISOString(), mode: "demo (not AWS)" };
+  }
+  const text = JSON.parse(options.body).text;
+  return { words: text.trim().split(/\s+/).filter(Boolean).length, characters: [...text].length, mode: "demo (not AWS)" };
+}
+
 async function call(path, options, out) {
+  if (API_URL.startsWith("PASTE_")) {
+    out.textContent = JSON.stringify(demo(path, options), null, 2);
+    return;
+  }
   out.textContent = "Loading...";
   try {
     const res = await fetch(API_URL + path, options);
